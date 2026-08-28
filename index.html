@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>buat cantikuuu 🤍 — from Arham to Endah</title>
+  
+  <!-- Google Fonts: Cormorant Garamond (Elegan/Romantis), Plus Jakarta Sans (Chat Sehari-hari) & Sacramento -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Sacramento&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-cream: #FCF9F2;
+      --bg-ivory: #FFFDF9;
+      --soft-pink: #F8E5E5;
+      --soft-pink-dark: #E8B4B8;
+      --rose-accent: #E58C96;
+      --warm-beige: #F3EBE1;
+      --warm-sand: #EADBC8;
+      --text-main: #4A3E3D;
+      --text-muted: #8C7B7A;
+      --gold-accent: #D4AF37;
+      --gold-soft: rgba(212, 175, 55, 0.25);
+      --glass-bg: rgba(255, 253, 249, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.88);
+      --glass-shadow: 0 18px 45px -10px rgba(186, 150, 144, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* Ambient Canvas for Floating Petals & Interactive Touch Dust */
+    #ambientCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Atmosphere Sky Gradient */
+    .sky-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 25%, #FFF6E5 0%, #FAF0E4 45%, #F5E5E5 100%);
+      transition: background 2.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .sky-container.intimate {
+      background: radial-gradient(circle at 50% 40%, #F5E1D6 0%, #E8D3C8 40%, #CBB0A6 100%);
+    }
+
+    .morning-sun {
+      position: absolute;
+      top: 14%;
+      left: 50%;
+      transform: translate(-50%, 0);
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(255, 243, 214, 0.98) 0%, rgba(255, 220, 175, 0.65) 45%, rgba(255, 215, 180, 0) 75%);
+      border-radius: 50%;
+      filter: blur(14px);
+      animation: sunPulse 6s ease-in-out infinite alternate;
+      transition: all 2s ease;
+    }
+
+    @keyframes sunPulse {
+      0% { transform: translate(-50%, 0) scale(0.95); opacity: 0.85; }
+      100% { transform: translate(-50%, -12px) scale(1.1); opacity: 1; }
+    }
+
+    .cloud {
+      position: absolute;
+      fill: rgba(255, 255, 255, 0.68);
+      filter: blur(5px);
+      pointer-events: none;
+      animation: floatCloud linear infinite;
+    }
+
+    .cloud-1 {
+      top: 10%;
+      width: 290px;
+      left: -320px;
+      animation-duration: 50s;
+    }
+
+    .cloud-2 {
+      top: 26%;
+      width: 350px;
+      left: -380px;
+      animation-duration: 65s;
+      animation-delay: -22s;
+    }
+
+    @keyframes floatCloud {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(calc(100vw + 420px)); }
+    }
+
+    /* Floating Audio Control Pill */
+    .music-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 100;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      padding: 9px 16px;
+      border-radius: 30px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 20px rgba(186, 150, 144, 0.12);
+      backdrop-filter: blur(12px);
+      cursor: pointer;
+      font-size: 13px;
+      color: var(--text-main);
+      transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .music-btn:hover {
+      transform: scale(1.05);
+      border-color: var(--rose-accent);
+    }
+
+    .music-wave {
+      display: flex;
+      align-items: flex-end;
+      gap: 2.5px;
+      height: 14px;
+    }
+
+    .music-bar {
+      width: 2.5px;
+      height: 100%;
+      background: var(--rose-accent);
+      border-radius: 2px;
+      animation: barDance 1.2s ease-in-out infinite alternate;
+    }
+
+    .music-bar:nth-child(2) { animation-delay: 0.2s; height: 60%; }
+    .music-bar:nth-child(3) { animation-delay: 0.4s; height: 80%; }
+    .music-btn.muted .music-bar {
+      animation: none !important;
+      height: 3px !important;
+      background: var(--text-muted);
+    }
+
+    @keyframes barDance {
+      0% { height: 20%; }
+      100% { height: 100%; }
+    }
+
+    #app {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 480px;
+      min-height: 100vh;
+      padding: 24px 20px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .section-page {
+      width: 100%;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .section-page.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Aesthetics & Glassmorphism Cards */
+    .script-font {
+      font-family: 'Sacramento', cursive;
+      font-size: 2.2rem;
+      color: var(--rose-accent);
+    }
+
+    .serif-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .soft-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--glass-border);
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+
+    .quote-box {
+      width: 100%;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 28px;
+      padding: 32px 24px;
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(14px);
+      position: relative;
+      text-align: center;
+    }
+
+    .glow-text {
+      text-shadow: 0 0 20px rgba(229, 140, 150, 0.35), 0 0 40px rgba(244, 235, 225, 0.5);
+    }
+
+    .aesthetic-btn {
+      margin-top: 24px;
+      background: linear-gradient(135deg, #FFF9F4 0%, #FEECEB 100%);
+      color: var(--text-main);
+      border: 1px solid rgba(229, 140, 150, 0.38);
+      padding: 14px 28px;
+      border-radius: 30px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px -4px rgba(232, 180, 184, 0.35);
+      transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .aesthetic-btn::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%; width: 50%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.75), transparent);
+      transform: skewX(-20deg);
+      transition: 0.6s;
+    }
+
+    .aesthetic-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 12px 28px -4px rgba(232, 180, 184, 0.5);
+      border-color: var(--rose-accent);
+    }
+
+    .aesthetic-btn:hover::after {
+      left: 150%;
+    }
+
+    .aesthetic-btn:active {
+      transform: translateY(0) scale(0.98);
+    }
+
+    .fade-item {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      margin-bottom: 12px;
+      line-height: 1.65;
+    }
+
+    .fade-item.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .chat-bubble {
+      background: rgba(255, 255, 255, 0.85);
+      padding: 14px 18px;
+      border-radius: 20px;
+      border-bottom-left-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.95);
+      box-shadow: 0 6px 18px rgba(186, 150, 144, 0.08);
+      text-align: left;
+      font-size: 0.96rem;
+      color: var(--text-main);
+      display: inline-block;
+      max-width: 92%;
+    }
+
+    .chat-bubble.highlight {
+      background: linear-gradient(135deg, #FFF6F7 0%, #FCE8EA 100%);
+      border: 1px solid rgba(232, 180, 184, 0.45);
+      font-weight: 500;
+    }
+
+    /* Typing Indicator (Arham sedang mengetik...) */
+    .typing-box {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      padding: 10px 16px;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 18px;
+      border-bottom-left-radius: 4px;
+      width: fit-content;
+      margin-bottom: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .typing-box.active {
+      display: flex;
+    }
+
+    .typing-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--rose-accent);
+      border-radius: 50%;
+      opacity: 0.4;
+      animation: dotBounce 1.3s infinite ease-in-out;
+    }
+
+    .typing-dot:nth-child(1) { animation-delay: 0s; }
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes dotBounce {
+      0%, 80%, 100% { transform: scale(0.8); opacity: 0.4; }
+      40% { transform: scale(1.2); opacity: 1; }
+    }
+
+    .mood-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin: 16px 0;
+      width: 100%;
+    }
+
+    .mood-card {
+      background: rgba(255, 255, 255, 0.75);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+      font-size: 0.92rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 14px rgba(0,0,0,0.02);
+    }
+
+    .mood-card:hover, .mood-card.selected {
+      background: #FFF2F4;
+      border-color: var(--rose-accent);
+      transform: translateX(4px);
+    }
+
+    .reminder-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      margin: 18px 0;
+    }
+
+    .reminder-pill {
+      background: rgba(255, 255, 255, 0.8);
+      border: 1px solid var(--glass-border);
+      border-radius: 18px;
+      padding: 13px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--text-main);
+      box-shadow: 0 4px 14px rgba(186, 150, 144, 0.06);
+      transform: translateX(-15px);
+      opacity: 0;
+      transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reminder-pill.show {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .reminder-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #FFF1F2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+
+    .game-arena {
+      width: 100%;
+      height: 280px;
+      background: rgba(255, 255, 255, 0.52);
+      border: 1.5px dashed rgba(229, 140, 150, 0.45);
+      border-radius: 24px;
+      position: relative;
+      overflow: hidden;
+      margin: 18px 0 10px;
+      touch-action: none;
+    }
+
+    .floating-heart-target {
+      position: absolute;
+      width: 60px;
+      height: 60px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: translate(-50%, -50%) scale(1);
+      transition: transform 0.2s ease;
+      filter: drop-shadow(0 6px 14px rgba(229, 140, 150, 0.45));
+    }
+
+    .floating-heart-target:active {
+      transform: translate(-50%, -50%) scale(0.82);
+    }
+
+    .heart-svg-icon {
+      width: 46px;
+      height: 46px;
+      fill: #E58C96;
+      animation: heartbeat 1.3s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.16); }
+    }
+
+    .sparkle-pop {
+      position: absolute;
+      pointer-events: none;
+      animation: sparkleFade 0.65s ease-out forwards;
+      font-size: 1.4rem;
+    }
+
+    @keyframes sparkleFade {
+      0% { transform: translate(-50%, -50%) scale(0.3) rotate(0deg); opacity: 1; }
+      100% { transform: translate(-50%, -85px) scale(1.5) rotate(50deg); opacity: 0; }
+    }
+
+    .game-counter-badge {
+      background: #FFF2F4;
+      border: 1px solid rgba(229, 140, 150, 0.38);
+      color: var(--rose-accent);
+      padding: 6px 18px;
+      border-radius: 20px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+      display: inline-block;
+      margin-bottom: 8px;
+    }
+
+    .secret-box {
+      background: rgba(255, 252, 248, 0.92);
+      border: 1px solid rgba(235, 215, 205, 0.85);
+      box-shadow: 0 20px 50px -15px rgba(120, 95, 90, 0.22);
+    }
+
+    .standout-text {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #684C4C;
+      letter-spacing: 0.02em;
+      margin: 18px 0;
+      display: block;
+      line-height: 1.3;
+    }
+
+    /* Interactive Hug Burst Canvas / Effect */
+    .hug-burst {
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      pointer-events: none;
+      z-index: 99;
+    }
+
+    .footer-note {
+      margin-top: 30px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      opacity: 0.85;
+    }
+
+    .pulse-glow {
+      animation: softGlowPulse 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes softGlowPulse {
+      0% { text-shadow: 0 0 10px rgba(229, 140, 150, 0.25); }
+      100% { text-shadow: 0 0 28px rgba(229, 140, 150, 0.65), 0 0 45px rgba(255, 220, 200, 0.85); }
+    }
+
+    /* Fortune Capsule Card */
+    .fortune-card {
+      background: linear-gradient(135deg, #FFF8F6 0%, #FFF1F3 100%);
+      border: 1px dashed rgba(229, 140, 150, 0.4);
+      border-radius: 20px;
+      padding: 16px;
+      margin-top: 18px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .fortune-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(229, 140, 150, 0.15);
+    }
+
+    @media (max-width: 380px) {
+      .quote-box { padding: 24px 18px; }
+      .standout-text { font-size: 1.85rem; }
+      .script-font { font-size: 1.95rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Atmosphere Sun, Sky & Clouds -->
+  <div class="sky-container" id="skyBg">
+    <div class="morning-sun"></div>
+    <svg class="cloud cloud-1" viewBox="0 0 100 40">
+      <path d="M 10 30 A 15 15 0 0 1 35 25 A 20 20 0 0 1 70 20 A 15 15 0 0 1 90 30 Z" />
+    </svg>
+    <svg class="cloud cloud-2" viewBox="0 0 100 40">
+      <path d="M 10 30 A 15 15 0 0 1 35 25 A 20 20 0 0 1 70 20 A 15 15 0 0 1 90 30 Z" />
+    </svg>
+  </div>
+
+  <!-- Ambient Canvas for Petals & Touch Dust -->
+  <canvas id="ambientCanvas"></canvas>
+
+  <!-- Audio Control Floating Button -->
+  <button class="music-btn" id="musicBtn" aria-label="Toggle musik">
+    <div class="music-wave">
+      <span class="music-bar"></span>
+      <span class="music-bar"></span>
+      <span class="music-bar"></span>
+    </div>
+    <span id="musicText" style="font-size: 0.82rem; font-weight: 500;">musik pagi</span>
+  </button>
+
+  <audio id="bgAudio" loop preload="auto"></audio>
+
+  <main id="app">
+
+    <!-- PAGE 0: HALAMAN PALING AWAL (FROM ARHAM TO ENDAH) -->
+    <section class="section-page active" id="page0">
+      <div class="quote-box" style="padding: 38px 24px;">
+        <div class="soft-badge fade-item" id="p0-badge">
+          <span>✨</span>
+          <span>sebuah pesan rahasia</span>
+        </div>
+
+        <h1 class="serif-title fade-item glow-text" id="p0-title" style="font-size: 1.9rem; color: #5C4A4A; margin-bottom: 12px;">
+          from Arham to Endah 🤍
+        </h1>
+
+        <p class="fade-item" id="p0-sub" style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 24px; font-style: italic;">
+          pesan kecil dari ak...
+        </p>
+
+        <div class="fade-item pulse-glow" id="p0-main" style="background: rgba(255,255,255,0.65); padding: 20px 18px; border-radius: 22px; border: 1px solid rgba(255,255,255,0.95); margin-bottom: 8px;">
+          <p style="font-size: 1.15rem; font-weight: 600; color: #584141; line-height: 1.65;">
+            “ak akan selalu ada di samping km, sekalipun ak ga di dekatmuu 🤍”
+          </p>
+        </div>
+
+        <div class="fade-item" id="p0-btn-container">
+          <button class="aesthetic-btn" onclick="goToOpening()">
+            <span>lanjutt</span>
+            <span style="font-size: 1.1rem;">→</span>
+          </button>
+        </div>
+      </div>
+      
+      <div class="footer-note">
+        <span>dibuat dengan segenap rasa nyaman ☀️</span>
+      </div>
+    </section>
+
+
+    <!-- PAGE 1: OPENING (PSST...) -->
+    <section class="section-page" id="page1">
+      <div class="quote-box">
+        <div class="fade-item" id="p1-sun-icon" style="margin-bottom: 10px;">
+          <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="#E58C96" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </div>
+
+        <h2 class="serif-title fade-item" id="p1-text1" style="font-size: 1.6rem; color: #534242; margin-bottom: 8px;">
+          Psst... ada sesuatu buat kamu 🤍
+        </h2>
+
+        <p class="fade-item" id="p1-text2" style="font-size: 1.02rem; color: var(--text-muted); margin-bottom: 8px;">
+          Endah, buka sebentar yaa...
+        </p>
+
+        <div class="fade-item" id="p1-btn-wrap">
+          <button class="aesthetic-btn" onclick="openGreeting()">
+            <span>Buka pesannya</span>
+            <span style="color: var(--rose-accent);">♡</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- PAGE 2: UCAPAN PEMBUKA & CHAT BERTAHAP -->
+    <section class="section-page" id="page2">
+      <div class="quote-box" style="text-align: left; padding: 28px 20px;">
+        <div style="text-align: center; margin-bottom: 16px;">
+          <div class="soft-badge">
+            <span>☀️</span>
+            <span>pesan pagi ini</span>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px;" id="chatContainer">
+          <div class="fade-item chat-bubble highlight" id="chat-1">
+            <span style="font-weight: 700; font-size: 1.05rem; color: #523E3E;">Pagiii cantikuuuu ☀️🤍</span>
+          </div>
+
+          <div class="fade-item chat-bubble" id="chat-2">
+            semoga hari ini lancar yahh
+          </div>
+
+          <div class="fade-item chat-bubble" id="chat-3">
+            gimana tidurnya? nyenyak? cerita nanti yahh 🌿
+          </div>
+
+          <div class="fade-item chat-bubble" id="chat-4">
+            hari ini km mulai aktivitas lagi...
+          </div>
+
+          <div class="fade-item chat-bubble highlight" id="chat-5">
+            semangatt yaa cantikkk 🤍
+          </div>
+
+          <div class="fade-item chat-bubble" id="chat-6" style="background: rgba(255,255,255,0.92);">
+            kalau nanti ada sesuatu yang bikin km cape dan bikin pikiran km penuh, km boleh istirahat cantikuuu...
+          </div>
+
+          <div class="fade-item chat-bubble highlight" id="chat-7">
+            kalau udah siap, baru jalanin lagi yaa 🤍
+          </div>
+        </div>
+
+        <!-- Real-time Typing Indicator Box -->
+        <div class="typing-box" id="typingIndicator">
+          <span style="font-size: 0.8rem; color: var(--text-muted); margin-right: 4px;">Arham sedang mengetik</span>
+          <span class="typing-dot"></span>
+          <span class="typing-dot"></span>
+          <span class="typing-dot"></span>
+        </div>
+
+        <div class="fade-item" id="chat-btn-wrap" style="text-align: center; margin-top: 18px;">
+          <button class="aesthetic-btn" onclick="goToMoodTracker()">
+            <span>lanjutt bentar</span>
+            <span>🌷</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: INTERACTIVE MOOD TRACKER (GIMANA PERASAAN ENDAH) -->
+    <section class="section-page" id="page3">
+      <div class="quote-box">
+        <div class="soft-badge">
+          <span>☁️</span>
+          <span>pertanyaan kecil</span>
+        </div>
+
+        <h2 class="serif-title" style="font-size: 1.5rem; color: #534242; margin-bottom: 6px;">
+          gimana perasaan km pagi ini, cantikk? 🤍
+        </h2>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px;">
+          pilih salah satu yaa...
+        </p>
+
+        <div class="mood-options">
+          <div class="mood-card" onclick="selectMood(this, 'semangat')">
+            <span style="font-size: 1.3rem;">☀️</span>
+            <div>
+              <div style="font-weight: 600; color: #523E3E;">Semangat bgt!</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">siap menjalani hari ini</div>
+            </div>
+          </div>
+
+          <div class="mood-card" onclick="selectMood(this, 'ngantuk')">
+            <span style="font-size: 1.3rem;">🥱</span>
+            <div>
+              <div style="font-weight: 600; color: #523E3E;">Masih agak ngantuk</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">masih mau selimutan</div>
+            </div>
+          </div>
+
+          <div class="mood-card" onclick="selectMood(this, 'cape')">
+            <span style="font-size: 1.3rem;">🌧️</span>
+            <div>
+              <div style="font-weight: 600; color: #523E3E;">Lagi agak cape</div>
+              <div style="font-size: 0.8rem; color: var(--text-muted);">butuh energi tambahan</div>
+            </div>
+          </div>
+        </div>
+
+        <div id="moodResponse" style="display: none; background: rgba(255,245,246,0.9); border: 1px solid rgba(229,140,150,0.35); border-radius: 18px; padding: 14px; margin-top: 10px; font-size: 0.94rem; color: #563E3E;" class="fade-item">
+          <!-- Text response populated dynamically -->
+        </div>
+
+        <div class="fade-item" id="moodNextBtn" style="display: none; margin-top: 16px;">
+          <button class="aesthetic-btn" onclick="goToReminders()">
+            <span>sedikit pengingat buat km</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- PAGE 4: LITTLE REMINDER & HUG BUTTON -->
+    <section class="section-page" id="page4">
+      <div class="quote-box">
+        <h2 class="serif-title fade-item show" style="font-size: 1.55rem; color: #534242; margin-bottom: 6px;">
+          sedikit pengingat buat km 🌷
+        </h2>
+        <p style="font-size: 0.88rem; color: var(--text-muted); margin-bottom: 16px;">
+          disimpan di hati baik-baik yaa
+        </p>
+
+        <div class="reminder-grid">
+          <div class="reminder-pill" id="rem-1">
+            <div class="reminder-icon">🍱</div>
+            <span>jangan lupa makan</span>
+          </div>
+
+          <div class="reminder-pill" id="rem-2">
+            <div class="reminder-icon">🍃</div>
+            <span>jangan terlalu maksain diri</span>
+          </div>
+
+          <div class="reminder-pill" id="rem-3">
+            <div class="reminder-icon">☁️</div>
+            <span>kalau capek istirahat</span>
+          </div>
+
+          <div class="reminder-pill" id="rem-4">
+            <div class="reminder-icon">✨</div>
+            <span>dan jangan lupa senyum yaa</span>
+          </div>
+        </div>
+
+        <!-- Interactive Send Warm Hug Button -->
+        <div style="margin-top: 14px; text-align: center;">
+          <button class="aesthetic-btn" onclick="triggerHugBurst()" style="font-size: 0.88rem; padding: 10px 20px; background: rgba(255,255,255,0.9);">
+            <span>Kirim Peluk Hangat 🫂</span>
+          </button>
+        </div>
+
+        <div class="fade-item" id="rem-game-teaser" style="margin-top: 20px; padding-top: 14px; border-top: 1px dashed rgba(229,140,150,0.3);">
+          <p style="font-size: 0.95rem; color: var(--text-muted); margin-bottom: 4px;">
+            tapi sebelum selesai...
+          </p>
+          <p style="font-weight: 600; color: #534242; margin-bottom: 12px;">
+            mau main sebentar nggak? 🎮🤍
+          </p>
+
+          <button class="aesthetic-btn" onclick="startGame()">
+            <span>Main sebentar</span>
+            <span>♡</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- PAGE 5: MINI GAME (TANGKAP HATI) -->
+    <section class="section-page" id="page5">
+      <div class="quote-box" style="padding: 24px 18px;">
+        <div class="game-counter-badge" id="gameCounterDisplay">
+          ♡ 0 / 5
+        </div>
+
+        <h3 class="serif-title" style="font-size: 1.3rem; color: #534242; margin-bottom: 4px;" id="gameInstruction">
+          tangkap 5 hati untuk buka pesan terakhir 💕
+        </h3>
+        <p style="font-size: 0.84rem; color: var(--text-muted);">
+          tap hati yang muncul yaa
+        </p>
+
+        <div class="game-arena" id="gameArena">
+          <div class="floating-heart-target" id="targetHeart">
+            <svg class="heart-svg-icon" viewBox="0 0 24 24">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+        </div>
+
+        <div class="fade-item" id="gameWinBox" style="margin-top: 10px;">
+          <p class="script-font" style="font-size: 2.1rem; margin-bottom: 4px;">
+            yeyyy berhasil 🤍
+          </p>
+          <button class="aesthetic-btn" onclick="goToSecretMessage()">
+            <span>buka pesan terakhir</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- PAGE 6: PESAN RAHASIA (INTIMATE & DEEP) -->
+    <section class="section-page" id="page6">
+      <div class="quote-box secret-box" style="padding: 36px 22px;">
+        <div class="soft-badge fade-item" id="sec-badge">
+          <span>🕯️</span>
+          <span>dari lubuk hati</span>
+        </div>
+
+        <p class="fade-item" id="sec-1" style="font-size: 1.05rem; color: var(--text-muted); margin-bottom: 16px;">
+          sebenernya g ada apa² sih...
+        </p>
+
+        <p class="fade-item" id="sec-2" style="font-size: 1.08rem; color: #5E4C4C; margin-bottom: 22px;">
+          ak cuma mau bilang...
+        </p>
+
+        <div class="fade-item" id="sec-3">
+          <span class="standout-text glow-text pulse-glow">
+            ada ak disini
+          </span>
+        </div>
+
+        <p class="fade-item" id="sec-4" style="font-size: 1.12rem; font-weight: 500; color: #523E3E; line-height: 1.7; margin-top: 18px; margin-bottom: 28px;">
+          tempat kamu singgah di saat km lagi cape yahh 🤍
+        </p>
+
+        <div class="fade-item" id="sec-btn-wrap">
+          <button class="aesthetic-btn" onclick="goToFinalEnding()">
+            <span>peluk hangat dari jauh</span>
+            <span>☀️</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- PAGE 7: ENDING & FORTUNE CAPSULE -->
+    <section class="section-page" id="page7">
+      <div class="quote-box" style="padding: 38px 22px;">
+        <div class="fade-item" id="end-sun-decor" style="margin-bottom: 12px;">
+          <span style="font-size: 2.5rem;">☀️🌷</span>
+        </div>
+
+        <p class="fade-item" id="end-1" style="font-size: 1rem; color: var(--text-muted); margin-bottom: 6px;">
+          jadi kalau lagi cape...
+        </p>
+
+        <p class="fade-item" id="end-2" style="font-size: 1.15rem; font-weight: 600; color: #523E3E; margin-bottom: 6px;">
+          istirahat ajaa cantikk
+        </p>
+
+        <p class="fade-item" id="end-3" style="font-size: 0.98rem; color: var(--text-muted); margin-bottom: 24px; font-style: italic;">
+          ga harus selalu kuat setiap saat.
+        </p>
+
+        <div class="fade-item glow-text" id="end-4" style="margin-bottom: 18px; background: rgba(255,255,255,0.72); padding: 18px; border-radius: 24px; border: 1px solid rgba(229,140,150,0.32);">
+          <h2 class="serif-title" style="font-size: 1.85rem; color: #5A4242; font-weight: 700; line-height: 1.3;">
+            semangatt yaa cantikkk 🤍
+          </h2>
+        </div>
+
+        <div class="fade-item" id="end-5" style="margin-top: 14px;">
+          <p class="script-font" style="font-size: 2.3rem; color: var(--rose-accent);">
+            have a beautiful day ☀️🌷
+          </p>
+        </div>
+
+        <!-- Interactive Fortune / Note Capsule -->
+        <div class="fade-item fortune-card" onclick="openFortuneNote()" id="fortuneBox">
+          <div style="font-size: 0.85rem; color: var(--rose-accent); font-weight: 600; margin-bottom: 4px;">✨ Amplop Catatan Pagi</div>
+          <div id="fortuneText" style="font-size: 0.9rem; color: var(--text-main);">Tap di sini untuk membuka afirrmasi hari ini... 🤍</div>
+        </div>
+
+        <div class="fade-item" id="end-action" style="margin-top: 24px;">
+          <button class="aesthetic-btn" onclick="replayAll()" style="font-size: 0.88rem; padding: 10px 22px;">
+            <span>baca lagi dari awal</span>
+            <span>↺</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer-note">
+        <span>selalu menemani hari-harimu 🤍</span>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* -------------------------------------------------------------
+       1. AMBIENT CANVAS & INTERACTIVE TOUCH PARTICLES
+       ------------------------------------------------------------- */
+    const canvas = document.getElementById('ambientCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const particles = [];
+    const particleCount = 30;
+    const touchDust = [];
+
+    class AmbientPetal {
+      constructor() { this.reset(true); }
+
+      reset(initial = false) {
+        this.x = Math.random() * width;
+        this.y = initial ? Math.random() * height : -20;
+        this.size = Math.random() * 9 + 6;
+        this.speedY = Math.random() * 0.7 + 0.4;
+        this.speedX = Math.random() * 0.6 - 0.3;
+        this.angle = Math.random() * Math.PI * 2;
+        this.angularSpeed = (Math.random() - 0.5) * 0.02;
+        this.opacity = Math.random() * 0.45 + 0.3;
+        this.type = Math.random() > 0.35 ? 0 : 1;
+      }
+
+      update() {
+        this.y += this.speedY;
+        this.x += Math.sin(this.angle) * 0.5 + this.speedX;
+        this.angle += this.angularSpeed;
+
+        if (this.y > height + 20 || this.x < -30 || this.x > width + 30) {
+          this.reset(false);
+        }
+      }
+
+      draw() {
+        ctx.save();
+        ctx.translate(this.x, this.y);
+        ctx.rotate(this.angle);
+
+        if (this.type === 0) {
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(235, 175, 180, ${this.opacity})`;
+          ctx.ellipse(0, 0, this.size, this.size * 0.6, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.fillStyle = `rgba(255, 230, 170, ${this.opacity * 0.8})`;
+          ctx.arc(0, 0, this.size * 0.35, 0, Math.PI * 2);
+          ctx.shadowBlur = 8;
+          ctx.shadowColor = 'rgba(255, 220, 150, 0.7)';
+          ctx.fill();
+        }
+
+        ctx.restore();
+      }
+    }
+
+    for (let i = 0; i < particleCount; i++) {
+      particles.push(new AmbientPetal());
+    }
+
+    // Interactive Touch/Pointer Glow Dust
+    function createDustParticle(x, y) {
+      touchDust.push({
+        x: x,
+        y: y,
+        size: Math.random() * 6 + 3,
+        alpha: 1,
+        vx: (Math.random() - 0.5) * 1.5,
+        vy: (Math.random() - 0.5) * 1.5,
+        color: Math.random() > 0.5 ? 'rgba(229,140,150,' : 'rgba(255,220,150,'
+      });
+    }
+
+    window.addEventListener('pointermove', (e) => {
+      if (Math.random() > 0.6) createDustParticle(e.clientX, e.clientY);
+    });
+
+    window.addEventListener('pointerdown', (e) => {
+      for (let i = 0; i < 6; i++) createDustParticle(e.clientX, e.clientY);
+    });
+
+    function animateCanvas() {
+      ctx.clearRect(0, 0, width, height);
+      for (let p of particles) {
+        p.update();
+        p.draw();
+      }
+
+      for (let i = touchDust.length - 1; i >= 0; i--) {
+        const d = touchDust[i];
+        d.x += d.vx;
+        d.y += d.vy;
+        d.alpha -= 0.025;
+        if (d.alpha <= 0) {
+          touchDust.splice(i, 1);
+        } else {
+          ctx.beginPath();
+          ctx.fillStyle = d.color + d.alpha + ')';
+          ctx.arc(d.x, d.y, d.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      requestAnimationFrame(animateCanvas);
+    }
+    animateCanvas();
+
+
+    /* -------------------------------------------------------------
+       2. SYNTHESIZED ROMANTIC KALIMBA BGM & SOUND FX
+       ------------------------------------------------------------- */
+    let audioCtx = null;
+    let isPlaying = false;
+    let synthTimer = null;
+
+    function playSoftPluck(freq, duration = 1.6) {
+      if (!audioCtx || audioCtx.state !== 'running') return;
+      try {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+
+        gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.00001, audioCtx.currentTime + duration);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    const melodySequence = [
+      329.63, 392.00, 440.00, 523.25, 392.00, 329.63, 293.66, 329.63,
+      440.00, 392.00, 329.63, 261.63, 293.66, 329.63, 392.00, 329.63
+    ];
+    let noteIdx = 0;
+
+    function runMelodyLoop() {
+      if (!isPlaying) return;
+      playSoftPluck(melodySequence[noteIdx % melodySequence.length], 2.2);
+      
+      if (noteIdx % 4 === 0) {
+        playSoftPluck(melodySequence[noteIdx % melodySequence.length] / 2, 3.0);
+      }
+
+      noteIdx++;
+      synthTimer = setTimeout(runMelodyLoop, 1100);
+    }
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      const nativeAudio = document.getElementById('bgAudio');
+      if (nativeAudio && nativeAudio.currentSrc) {
+        nativeAudio.play().catch(() => {});
+      } else {
+        if (!isPlaying) {
+          isPlaying = true;
+          runMelodyLoop();
+        }
+      }
+      updateMusicUI(true);
+    }
+
+    function toggleMusic() {
+      const nativeAudio = document.getElementById('bgAudio');
+      if (isPlaying) {
+        isPlaying = false;
+        clearTimeout(synthTimer);
+        if (nativeAudio) nativeAudio.pause();
+        updateMusicUI(false);
+      } else {
+        initAudio();
+      }
+    }
+
+    function updateMusicUI(active) {
+      const musicBtn = document.getElementById('musicBtn');
+      const musicText = document.getElementById('musicText');
+      if (active) {
+        musicBtn.classList.remove('muted');
+        musicText.textContent = 'musik menyala 🤍';
+      } else {
+        musicBtn.classList.add('muted');
+        musicText.textContent = 'musik mati';
+      }
+    }
+
+    document.getElementById('musicBtn').addEventListener('click', toggleMusic);
+
+
+    /* -------------------------------------------------------------
+       3. NAVIGATION, TYPING EFFECT & SEQUENCES
+       ------------------------------------------------------------- */
+    const skyBg = document.getElementById('skyBg');
+
+    function switchPage(fromId, toId, onComplete) {
+      const fromEl = document.getElementById(fromId);
+      const toEl = document.getElementById(toId);
+
+      fromEl.classList.remove('active');
+      setTimeout(() => {
+        fromEl.style.display = 'none';
+        toEl.style.display = 'flex';
+        void toEl.offsetWidth;
+        toEl.classList.add('active');
+        if (onComplete) onComplete();
+      }, 500);
+    }
+
+    function revealElement(id, delay) {
+      setTimeout(() => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('show');
+      }, delay);
+    }
+
+    // Page 0 Init
+    window.addEventListener('DOMContentLoaded', () => {
+      revealElement('p0-badge', 400);
+      revealElement('p0-title', 1100);
+      revealElement('p0-sub', 2100);
+      revealElement('p0-main', 3400);
+      revealElement('p0-btn-container', 4600);
+    });
+
+    function goToOpening() {
+      playSoftPluck(440, 0.8);
+      switchPage('page0', 'page1', () => {
+        revealElement('p1-sun-icon', 300);
+        revealElement('p1-text1', 1000);
+        revealElement('p1-text2', 2200);
+        revealElement('p1-btn-wrap', 3200);
+      });
+    }
+
+    function openGreeting() {
+      initAudio();
+      playSoftPluck(523.25, 1.0);
+      switchPage('page1', 'page2', () => {
+        const typing = document.getElementById('typingIndicator');
+        
+        function showChatItem(id, delay, isTypingBefore = true) {
+          setTimeout(() => {
+            if (isTypingBefore) {
+              typing.classList.add('active');
+              setTimeout(() => {
+                typing.classList.remove('active');
+                revealElement(id, 0);
+                playSoftPluck(392 + Math.random() * 100, 0.4);
+              }, 700);
+            } else {
+              revealElement(id, 0);
+            }
+          }, delay);
+        }
+
+        showChatItem('chat-1', 400, false);
+        showChatItem('chat-2', 1200, true);
+        showChatItem('chat-3', 2500, true);
+        showChatItem('chat-4', 4000, true);
+        showChatItem('chat-5', 5400, true);
+        showChatItem('chat-6', 7000, true);
+        showChatItem('chat-7', 8800, true);
+        setTimeout(() => revealElement('chat-btn-wrap', 0), 10200);
+      });
+    }
+
+    /* -------------------------------------------------------------
+       4. INTERACTIVE MOOD TRACKER LOGIC
+       ------------------------------------------------------------- */
+    function goToMoodTracker() {
+      playSoftPluck(440, 0.8);
+      switchPage('page2', 'page3');
+    }
+
+    function selectMood(cardEl, moodType) {
+      document.querySelectorAll('.mood-card').forEach(c => c.classList.remove('selected'));
+      cardEl.classList.add('selected');
+      playSoftPluck(587.33, 0.8);
+
+      const respBox = document.getElementById('moodResponse');
+      const nextBtn = document.getElementById('moodNextBtn');
+
+      let text = "";
+      if (moodType === 'semangat') {
+        text = "seneng bgt dengernya! semangatt terus yaa cantikk, ak selalu dukung km dari sini ☀️🤍";
+      } else if (moodType === 'ngantuk') {
+        text = "uww kelesetan bentar gapapaa, tapi jgn lupa cuci muka & minum air hangat yaa cantikuuu 🌿";
+      } else {
+        text = "peluk hangat duluu 🫂 ak tau km hebat, tapi kalau cape pelan-pelan aja yaa, gausah diforsir 🤍";
+      }
+
+      respBox.textContent = text;
+      respBox.style.display = 'block';
+      setTimeout(() => respBox.classList.add('show'), 50);
+      nextBtn.style.display = 'block';
+      setTimeout(() => nextBtn.classList.add('show'), 300);
+    }
+
+    function goToReminders() {
+      playSoftPluck(440, 0.8);
+      switchPage('page3', 'page4', () => {
+        revealElement('rem-1', 400);
+        revealElement('rem-2', 1200);
+        revealElement('rem-3', 2000);
+        revealElement('rem-4', 2800);
+        revealElement('rem-game-teaser', 3800);
+      });
+    }
+
+    function triggerHugBurst() {
+      playSoftPluck(659.25, 1.5);
+      if (navigator.vibrate) navigator.vibrate([100, 50, 100]);
+
+      for (let i = 0; i < 35; i++) {
+        setTimeout(() => {
+          createDustParticle(
+            window.innerWidth / 2 + (Math.random() - 0.5) * 200,
+            window.innerHeight / 2 + (Math.random() - 0.5) * 200
+          );
+        }, i * 20);
+      }
+    }
+
+
+    /* -------------------------------------------------------------
+       5. MINI GAME ENGINE (TANGKAP HATI)
+       ------------------------------------------------------------- */
+    let caughtHearts = 0;
+    const targetHeart = document.getElementById('targetHeart');
+    const gameArena = document.getElementById('gameArena');
+    const counterDisplay = document.getElementById('gameCounterDisplay');
+    const gameWinBox = document.getElementById('gameWinBox');
+
+    function startGame() {
+      caughtHearts = 0;
+      counterDisplay.textContent = '♡ 0 / 5';
+      gameWinBox.classList.remove('show');
+      targetHeart.style.display = 'flex';
+
+      switchPage('page4', 'page5', () => {
+        relocateHeart();
+      });
+    }
+
+    function relocateHeart() {
+      const arenaWidth = gameArena.clientWidth;
+      const arenaHeight = gameArena.clientHeight;
+      const padding = 50;
+
+      const randomX = Math.random() * (arenaWidth - padding * 2) + padding;
+      const randomY = Math.random() * (arenaHeight - padding * 2) + padding;
+
+      targetHeart.style.left = `${randomX}px`;
+      targetHeart.style.top = `${randomY}px`;
+      targetHeart.style.transform = 'translate(-50%, -50%) scale(1)';
+    }
+
+    function spawnSparkle(x, y) {
+      const sparkle = document.createElement('div');
+      sparkle.className = 'sparkle-pop';
+      sparkle.textContent = ['✨', '💖', '🌸', '🤍'][Math.floor(Math.random() * 4)];
+      sparkle.style.left = `${x}px`;
+      sparkle.style.top = `${y}px`;
+      gameArena.appendChild(sparkle);
+
+      setTimeout(() => {
+        if (sparkle.parentNode) sparkle.parentNode.removeChild(sparkle);
+      }, 650);
+    }
+
+    function handleHeartCatch(e) {
+      e.stopPropagation();
+      e.preventDefault();
+
+      if (caughtHearts >= 5) return;
+
+      caughtHearts++;
+      counterDisplay.textContent = `♡ ${caughtHearts} / 5`;
+      playSoftPluck(440 + caughtHearts * 80, 0.6);
+
+      const rect = gameArena.getBoundingClientRect();
+      let clientX = e.clientX || (e.touches && e.touches[0] ? e.touches[0].clientX : rect.left + rect.width / 2);
+      let clientY = e.clientY || (e.touches && e.touches[0] ? e.touches[0].clientY : rect.top + rect.height / 2);
+      spawnSparkle(clientX - rect.left, clientY - rect.top);
+
+      targetHeart.style.transform = 'translate(-50%, -50%) scale(0.2)';
+
+      if (caughtHearts >= 5) {
+        setTimeout(() => {
+          targetHeart.style.display = 'none';
+          gameWinBox.classList.add('show');
+          playSoftPluck(523.25, 1.2);
+          setTimeout(() => playSoftPluck(659.25, 1.5), 180);
+          setTimeout(() => playSoftPluck(783.99, 2.0), 360);
+        }, 300);
+      } else {
+        setTimeout(relocateHeart, 250);
+      }
+    }
+
+    targetHeart.addEventListener('click', handleHeartCatch);
+    targetHeart.addEventListener('touchstart', handleHeartCatch, { passive: false });
+
+
+    /* -------------------------------------------------------------
+       6. SECRET MESSAGE & ENDING
+       ------------------------------------------------------------- */
+    function goToSecretMessage() {
+      skyBg.classList.add('intimate');
+
+      switchPage('page5', 'page6', () => {
+        revealElement('sec-badge', 400);
+        revealElement('sec-1', 1200);
+        revealElement('sec-2', 2600);
+        revealElement('sec-3', 4200);
+        revealElement('sec-4', 5800);
+        revealElement('sec-btn-wrap', 7400);
+      });
+    }
+
+    function goToFinalEnding() {
+      skyBg.classList.remove('intimate');
+
+      switchPage('page6', 'page7', () => {
+        revealElement('end-sun-decor', 300);
+        revealElement('end-1', 900);
+        revealElement('end-2', 1800);
+        revealElement('end-3', 2700);
+        revealElement('end-4', 3800);
+        revealElement('end-5', 4900);
+        revealElement('fortuneBox', 5600);
+        revealElement('end-action', 6400);
+      });
+    }
+
+    // Fortune Note Capsule
+    const fortuneNotes = [
+      "“Hari ini kamu bakal senyum lebih banyak dari kemarin! ✨”",
+      "“Satu langkah kecil hari ini adalah kemajuan besar buat km 🤍”",
+      "“Jangan lupa: Arham selalu bangga sama Endah 🌷”",
+      "“Semua hal baik bakal dateng menyapa km hari ini ☀️”"
+    ];
+
+    function openFortuneNote() {
+      playSoftPluck(659.25, 1.2);
+      const fortuneText = document.getElementById('fortuneText');
+      const randomNote = fortuneNotes[Math.floor(Math.random() * fortuneNotes.length)];
+      fortuneText.style.opacity = 0;
+      setTimeout(() => {
+        fortuneText.textContent = randomNote;
+        fortuneText.style.opacity = 1;
+        fortuneText.style.transition = 'opacity 0.6s ease';
+      }, 200);
+    }
+
+    function replayAll() {
+      document.querySelectorAll('.fade-item').forEach(el => el.classList.remove('show'));
+      switchPage('page7', 'page0', () => {
+        revealElement('p0-badge', 300);
+        revealElement('p0-title', 900);
+        revealElement('p0-sub', 1700);
+        revealElement('p0-main', 2600);
+        revealElement('p0-btn-container', 3600);
+      });
+    }
+  </script>
+</body>
+</html>
